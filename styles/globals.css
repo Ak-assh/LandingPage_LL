@@ -1,0 +1,246 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  
+  /* Logic Leap AI Design Tokens */
+  --ink: #0B1221;
+  --slate: #1E293B;
+  --accent: #2563EB;
+  --success: #10B981;
+  --warn: #F59E0B;
+  --surface: #FFFFFF;
+  --bg-dark-from: #0B1221;
+  --bg-dark-to: #111827;
+  
+  /* Base colors using design tokens */
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: var(--surface);
+  --secondary: var(--slate);
+  --secondary-foreground: var(--surface);
+  --muted: #F8FAFC;
+  --muted-foreground: #64748B;
+  --accent-color: var(--accent);
+  --accent-foreground: var(--surface);
+  --destructive: #EF4444;
+  --destructive-foreground: var(--surface);
+  --border: rgba(30, 41, 59, 0.2);
+  --input: transparent;
+  --input-background: #F8FAFC;
+  --switch-background: #CBD5E1;
+  --success-color: var(--success);
+  --warning-color: var(--warn);
+  
+  /* Typography weights */
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  
+  /* Typography scales */
+  --text-h1: 3rem; /* 48px */
+  --text-h1-line: 3.5rem; /* 56px */
+  --text-h2: 2rem; /* 32px */
+  --text-h2-line: 2.5rem; /* 40px */
+  --text-h3: 1.5rem; /* 24px */
+  --text-h3-line: 2rem; /* 32px */
+  --text-body: 1rem; /* 16px */
+  --text-body-line: 1.5rem; /* 24px */
+  --text-small: 0.875rem; /* 14px */
+  --text-small-line: 1.25rem; /* 20px */
+  
+  --ring: var(--accent);
+  --chart-1: var(--accent);
+  --chart-2: var(--success);
+  --chart-3: var(--warn);
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+  --radius: 1rem; /* 16px base */
+  --radius-lg: 1.5rem; /* 24px */
+  
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--surface);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--accent);
+}
+
+.dark {
+  --background: var(--bg-dark-from);
+  --foreground: var(--surface);
+  --card: var(--bg-dark-from);
+  --card-foreground: var(--surface);
+  --popover: var(--bg-dark-from);
+  --popover-foreground: var(--surface);
+  --primary: var(--accent);
+  --primary-foreground: var(--surface);
+  --secondary: var(--slate);
+  --secondary-foreground: var(--surface);
+  --muted: var(--slate);
+  --muted-foreground: #94A3B8;
+  --accent-color: var(--accent);
+  --accent-foreground: var(--surface);
+  --destructive: #EF4444;
+  --destructive-foreground: var(--surface);
+  --border: rgba(148, 163, 184, 0.2);
+  --input: var(--slate);
+  --input-background: var(--slate);
+  --ring: var(--accent);
+  
+  --sidebar: var(--bg-dark-from);
+  --sidebar-foreground: var(--surface);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--surface);
+  --sidebar-accent: var(--slate);
+  --sidebar-accent-foreground: var(--surface);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--accent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-color);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-success: var(--success-color);
+  --color-warning: var(--warning-color);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-surface: var(--surface);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: calc(var(--radius) + 8px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography using Logic Leap AI design tokens
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-h1);
+      font-weight: var(--font-weight-bold);
+      line-height: var(--text-h1-line);
+    }
+
+    h2 {
+      font-size: var(--text-h2);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--text-h2-line);
+    }
+
+    h3 {
+      font-size: var(--text-h3);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--text-h3-line);
+    }
+
+    h4 {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--text-body-line);
+    }
+
+    p {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-normal);
+      line-height: var(--text-body-line);
+    }
+
+    .text-small {
+      font-size: var(--text-small);
+      font-weight: var(--font-weight-normal);
+      line-height: var(--text-small-line);
+    }
+
+    label {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-medium);
+      line-height: var(--text-body-line);
+    }
+
+    button {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-medium);
+      line-height: var(--text-body-line);
+    }
+
+    input {
+      font-size: var(--text-body);
+      font-weight: var(--font-weight-normal);
+      line-height: var(--text-body-line);
+    }
+  }
+}
+
+/* Grid utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+/* Dark gradient background utility */
+.bg-dark-gradient {
+  background: linear-gradient(135deg, var(--bg-dark-from) 0%, var(--bg-dark-to) 100%);
+}
+
+html {
+  font-size: var(--font-size);
+}

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Leap AI - AP Automation Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-logo">
+                    <img src="logo.svg" alt="Logic Leap AI" class="logo">
+                </div>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#product">Product</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#security">Security</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#roi-calculator">ROI Calculator</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <select class="language-selector" id="language-selector">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="openContactModal()">Get Started</button>
+                </div>
+                <button class="nav-toggle" id="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 id="hero-title">Logic Leap AI: Covers all kinds of workflows, not just invoices or finance.</h1>
+                    <p id="hero-subtitle">Hit ≥60% STP in 2 weeks. 12-field extraction ≥95% accuracy. Full audit trail.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" id="primary-cta" onclick="openContactModal()">Get the 10-day rollout</button>
+                        <button class="btn btn-outline btn-lg" id="secondary-cta">
+                            <span class="btn-icon">▶</span>
+                            Watch 90-sec demo
+                        </button>
+                    </div>
+                    <div class="kpi-pills">
+                        <div class="kpi-pill kpi-success">
+                            <span class="kpi-value">≥60%</span>
+                            <span class="kpi-label">STP</span>
+                        </div>
+                        <div class="kpi-pill kpi-accent">
+                            <span class="kpi-value">≥95%</span>
+                            <span class="kpi-label">12 fields</span>
+                        </div>
+                        <div class="kpi-pill kpi-warning">
+                            <span class="kpi-value">3</span>
+                            <span class="kpi-label">intents live</span>
+                        </div>
+                        <div class="kpi-pill kpi-success">
+                            <span class="kpi-value">100%</span>
+                            <span class="kpi-label">audit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <div class="illustration-card">
+                        <div class="process-step">
+                            <div class="step-icon upload-icon">📄</div>
+                            <span>Invoice → Extraction</span>
+                            <div class="badge badge-success">95% confidence</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon brain-icon">🧠</div>
+                            <span>Rules Engine</span>
+                            <div class="badge badge-warning">3-way match</div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon database-icon">🗄️</div>
+                            <span>ERP Posted ✓</span>
+                            <div class="badge badge-success">Audit trail</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product in 60 seconds -->
+    <section id="product" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Product in 60 seconds</h2>
+                <p>Five core capabilities that transform your AP process</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card feature-emphasis">
+                    <div class="feature-icon">📤</div>
+                    <h3>Ingest & Extract</h3>
+                    <p>Email/S3 watcher → JSON + confidences; threshold routing to review when <0.92.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗄️</div>
+                    <h3>Act in ERP (Safe)</h3>
+                    <p>Idempotent post_invoice(), link_grn(), update_status() with retries and compensating actions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Reason & Route</h3>
+                    <p>Policies for duplicates, vendor-unknown, 3-way mismatch. PRE routes with SLAs and escalations.</p>
+                </div>
+                <div class="feature-card feature-emphasis">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Co-Pilot (In-App)</h3>
+                    <p>Intents live: 'Post invoices', 'Reconcile unmatched POs', 'Invoice status {#}'. Explainability trace included.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Mini CoE Dashboard</h3>
+                    <p>Volume, STP%, Cycle time trend, Top exceptions. CSV export & alerting hooks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="section section-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2>How it works</h2>
+                <p>Six-step flow from invoice to posting</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-icon">📧</div>
+                    <div class="step-content">
+                        <h4>Email/S3 Ingestion</h4>
+                        <p>Automated monitoring and intake</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon">🧠</div>
+                    <div class="step-content">
+                        <h4>AI Extraction</h4>
+                        <p>12-field extraction with confidence scores</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon">✅</div>
+                    <div class="step-content">
+                        <h4>Rule Validation</h4>
+                        <p>Business logic and policy checks</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon">👥</div>
+                    <div class="step-content">
+                        <h4>Exception Routing</h4>
+                        <p>SLA-based human review queues</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon">🗄️</div>
+                    <div class="step-content">
+                        <h4>ERP Integration</h4>
+                        <p>Secure, idempotent posting</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon">📋</div>
+                    <div class="step-content">
+                        <h4>Audit & Monitor</h4>
+                        <p>Complete trail and dashboards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Definition of Done -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Definition of Done</h2>
+                <p>What you'll have after 10 days</p>
+            </div>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <div class="check-icon">✅</div>
+                    <span>≥ 60% STP on the week-2 validation set</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✅</div>
+                    <span>Extraction accuracy ≥95% on 12 key fields after tuning</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✅</div>
+                    <span>Audit log 100% coverage of agent actions & human reviews</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✅</div>
+                    <span>Three Co-Pilot intents live in UI: "Post invoice," "Reconcile," "Status"</span>
+                </div>
+                <div class="checklist-item">
+                    <div class="check-icon">✅</div>
+                    <span>Mini CoE dashboard with Volume, STP, Top Exceptions, Cycle Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exceptions & Safeguards -->
+    <section class="section section-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2>Exceptions & Safeguards</h2>
+                <p>Built-in protection for edge cases</p>
+            </div>
+            <div class="safeguards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">⚠️</div>
+                        <h4>Duplicate Detection</h4>
+                    </div>
+                    <div class="card-content">
+                        <p>Block by vendor+number+amount (90-day window) with prior posting link.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">👥</div>
+                        <h4>Vendor-Unknown</h4>
+                    </div>
+                    <div class="card-content">
+                        <p>Queue with nearest matches + reason codes; analyst verify.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <h4>3-Way Mismatch</h4>
+                    </div>
+                    <div class="card-content">
+                        <p>Checklist + SLA (8 business hours) → escalation if untouched.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Enterprise Security</h2>
+                <p>Bank-grade security for your financial data</p>
+            </div>
+            <div class="security-badges">
+                <div class="security-badge">
+                    <div class="security-icon">🛡️</div>
+                    <span>SSO & RBAC</span>
+                </div>
+                <div class="security-badge">
+                    <div class="security-icon">👁️</div>
+                    <span>PII Redaction</span>
+                </div>
+                <div class="security-badge">
+                    <div class="security-icon">📋</div>
+                    <span>Immutable Audit</span>
+                </div>
+            </div>
+            <div class="security-details">
+                <div class="security-item">
+                    <div class="check-icon">✅</div>
+                    <span>SSO & RBAC (basic) - Role-based access control with single sign-on</span>
+                </div>
+                <div class="security-item">
+                    <div class="check-icon">✅</div>
+                    <span>PII redaction in logs - Sensitive data automatically masked in all logs</span>
+                </div>
+                <div class="security-item">
+                    <div class="check-icon">✅</div>
+                    <span>Immutable audit trail - Document hash, agent/human steps, timestamps</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="section section-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2>10-Day Implementation Timeline</h2>
+                <p>From kickoff to production in just 10 days</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-day">1</div>
+                    <div class="timeline-content">
+                        <h4>Kickoff & Discovery</h4>
+                        <p>Requirements gathering, system access, and data samples</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">2</div>
+                    <div class="timeline-content">
+                        <h4>Environment Setup</h4>
+                        <p>Staging environment, API connections, and security config</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">3</div>
+                    <div class="timeline-content">
+                        <h4>Data Integration</h4>
+                        <p>ERP connections, email monitoring, and S3 setup</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">4</div>
+                    <div class="timeline-content">
+                        <h4>Model Training</h4>
+                        <p>Field extraction training with your invoice samples</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">5</div>
+                    <div class="timeline-content">
+                        <h4>Rules Configuration</h4>
+                        <p>Business logic, approval workflows, and exception handling</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">6</div>
+                    <div class="timeline-content">
+                        <h4>Testing & Validation</h4>
+                        <p>End-to-end testing with real data samples</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">7</div>
+                    <div class="timeline-content">
+                        <h4>User Training</h4>
+                        <p>Dashboard training, exception handling, and Co-Pilot usage</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">8</div>
+                    <div class="timeline-content">
+                        <h4>Production Deploy</h4>
+                        <p>Go-live with monitoring and support</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-day">9</div>
+                    <div class="timeline-content">
+                        <h4>Performance Tuning</h4>
+                        <p>Optimize extraction accuracy and routing rules</p>
+                    </div>
+                </div>
+                <div class="timeline-item timeline-last">
+                    <div class="timeline-day">10</div>
+                    <div class="timeline-content">
+                        <h4>DoD Validation</h4>
+                        <p>Validate all acceptance criteria and handover</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>See it in Action</h2>
+                <p>90-second walkthrough of the complete process</p>
+            </div>
+            <div class="demo-container">
+                <div class="video-placeholder" id="video-placeholder">
+                    <div class="play-button">
+                        <span class="play-icon">▶</span>
+                    </div>
+                    <div class="video-text">
+                        <h4>Play 90-sec Demo</h4>
+                        <p>See the complete AP automation flow</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section id="roi-calculator" class="section section-muted">
+        <div class="container">
+            <div class="section-header">
+                <h2>ROI Calculator</h2>
+                <p>Calculate your potential savings</p>
+            </div>
+            <div class="roi-calculator">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label for="monthly-invoices">Monthly Invoice Volume</label>
+                        <input type="number" id="monthly-invoices" value="1000" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="processing-cost">Cost per Invoice ($)</label>
+                        <input type="number" id="processing-cost" value="15" min="0" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="current-stp">Current STP %</label>
+                        <input type="number" id="current-stp" value="30" min="0" max="100">
+                    </div>
+                </div>
+                <div class="calculator-results">
+                    <div class="result-item">
+                        <span class="result-label">Annual Savings:</span>
+                        <span class="result-value" id="annual-savings">$54,000</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">ROI:</span>
+                        <span class="result-value" id="roi-percentage">540%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Payback Period:</span>
+                        <span class="result-value" id="payback-period">2.2 months</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know</p>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>What ERPs do you support?</h4>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>We support major ERPs including SAP, Oracle, NetSuite, Microsoft Dynamics, and QuickBooks. Our API-first approach allows integration with any system that has REST/SOAP APIs.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>How do you reach ≥95% extraction accuracy on 12 fields?</h4>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Our AI models are trained on millions of invoices and fine-tuned for your specific vendor formats. We use ensemble methods, confidence scoring, and continuous learning from corrections.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>What happens on duplicates or 3-way mismatches?</h4>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Duplicates are automatically blocked with clear linkage to previous postings. 3-way mismatches go to a structured review queue with predefined checklists and SLA escalations.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>How is data secured (PII, audit, secrets)?</h4>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>All PII is redacted from logs, secrets are encrypted at rest and in transit, and we maintain an immutable audit trail with document hashes and timestamped actions.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>What's included in the 10-day rollout?</h4>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Complete setup including ERP integration, model training, user training, testing, and go-live support. You'll have a fully operational system meeting all DoD criteria.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Do we need 500 invoices to start?</h4>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>500 invoices are recommended for optimal baselining and accuracy tuning, but we can bootstrap with fewer samples and improve accuracy over time through active learning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready for ≥60% STP in 10 days?</h2>
+                <p>Join leading enterprises who've transformed their AP process with Logic Leap AI</p>
+                <div class="cta-actions">
+                    <button class="btn btn-primary btn-lg" onclick="openContactModal()">Schedule Your 10-Day Rollout</button>
+                    <button class="btn btn-outline btn-lg">Download One-Pager</button>
+                </div>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <div class="cta-icon">⏰</div>
+                        <h4>10-Day Implementation</h4>
+                        <p>From kickoff to production</p>
+                    </div>
+                    <div class="cta-feature">
+                        <div class="cta-icon">📈</div>
+                        <h4>≥60% STP Guaranteed</h4>
+                        <p>Or we'll work until you get there</p>
+                    </div>
+                    <div class="cta-feature">
+                        <div class="cta-icon">🛡️</div>
+                        <h4>Enterprise Security</h4>
+                        <p>Bank-grade protection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.svg" alt="Logic Leap AI" class="footer-logo">
+                    <p>We eliminate time-consuming manual tasks, reduce operational bottlenecks, and free up your team to focus on strategic growth initiatives.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#product">Features</a></li>
+                            <li><a href="#security">Security</a></li>
+                            <li><a href="#timeline">Implementation</a></li>
+                            <li><a href="#roi-calculator">ROI Calculator</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Privacy</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Contact</h4>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span>leaplogic4@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span>+91 80 1234 5678</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <span>Hosa Road, Sarjapur, Bangalore, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Logic Leap AI Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="contact-form-container">
+                <h3>Get Started with Logic Leap AI</h3>
+                <p>Schedule your 10-day rollout and start achieving ≥60% STP today</p>
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Business Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company *</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="monthlyVolume">Monthly Invoice Volume</label>
+                            <select id="monthlyVolume" name="monthlyVolume">
+                                <option value="">Select range</option>
+                                <option value="<500">Less than 500</option>
+                                <option value="500-1000">500 - 1,000</option>
+                                <option value="1000-5000">1,000 - 5,000</option>
+                                <option value="5000-10000">5,000 - 10,000</option>
+                                <option value=">10000">More than 10,000</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="currentSolution">Current AP Solution</label>
+                        <select id="currentSolution" name="currentSolution">
+                            <option value="">Select current solution</option>
+                            <option value="manual">Manual Process</option>
+                            <option value="excel">Excel/Spreadsheets</option>
+                            <option value="basic-software">Basic AP Software</option>
+                            <option value="erp-built-in">ERP Built-in AP</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Information</label>
+                        <textarea id="message" name="message" rows="3" placeholder="Tell us about your current challenges or specific requirements..."></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agree" name="agree" required>
+                            <span class="checkmark"></span>
+                            I agree to be contacted about Logic Leap AI services and understand I can unsubscribe at any time.
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-lg">Schedule My 10-Day Rollout</button>
+                        <button type="button" class="btn btn-outline" onclick="closeContactModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal" id="video-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="video-container">
+                <iframe width="100%" height="400" src="https://youtu.be/BI_20GLmjCc?si=Zcc8RtruHf1gqzZi" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
